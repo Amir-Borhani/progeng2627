@@ -60,7 +60,6 @@ std::vector<std::vector<char>> StringVector_to_matrix(std::vector<std::string> i
 
 }
 
-
 // this function transforms vectors of characters into strings
 std::string CharVector_to_string(std::vector<char> input){
     
@@ -87,7 +86,6 @@ std::vector<std::string> matrix_to_StringVector (std::vector<std::vector<char>> 
 
     return output ;
 }
-
 
 //this function returns a row of matrix given its index as read only
 std::vector<char> read_row(int row_i , std::vector<std::vector<char>> matrix){
@@ -128,13 +126,6 @@ std::vector<char> read_col(int col_i , std::vector<std::vector<char>> matrix){
 
     return colVector;
 }
-
-
-//this function returns a row to write in it given its index 
-//TBD
-
-//this function returns a col to write in it given its index 
-//TBD
 
 //this function initializes a matrix full of '#' in specified dimensions
 std::vector<std::vector<char>> matrix_generator(int rowlen , int collen){
@@ -220,8 +211,51 @@ int find_word( std::string word , std::vector<char> vector){
 
 }
 
-//this function replaces a sequence (in form of a vector) in a given vector given the sequence starting position
-//TBD
+//this function replaces a sequence (in form of a vector) in a given row at the sequence starting position
+void replace_row(
+    std::string word ,
+    int word_start_index ,
+    int row_i ,
+    std::vector<std::vector<char>>& output_matrix
+    ) 
+{
+
+    std::vector<char> wordVector = string_to_CharVector(word);
+    int word_len = wordVector.size() ;
+
+    //replaces every element of the row at the specified slice
+    //an elemt of a row has for M[row_i][j]
+    for (int j = 0 ; j < word_len ; j++){
+        output_matrix[row_i][j+word_start_index] = wordVector[j] ;
+    }
+
+    return ;
+
+}
+
+//this function replaces a sequence (in form of a vector) in a given col at the sequence starting position
+void replace_col(
+    std::string word ,
+    int word_start_index ,
+    int col_i ,
+    std::vector<std::vector<char>>& output_matrix
+    ) 
+{
+
+    std::vector<char> wordVector = string_to_CharVector(word);
+    int word_len = wordVector.size() ;
+
+    //replaces every element of the col at the specified slice
+    //an elemt of a col has for M[j][col_i]
+    for (int j = 0 ; j < word_len ; j++){
+        output_matrix[j + word_start_index][col_i] = wordVector[j] ;
+    }
+
+    return ;
+
+}
+
+
 
 
 void find_words(
@@ -234,9 +268,13 @@ void find_words(
 
     //convert format
     std::vector<std::vector<char>> char_matrix = StringVector_to_matrix(grid) ;
+
+    std::cout<<"check1"<<std::endl ;
     
     //initialize the output
     std::vector<std::vector<char>> output_matrix ;
+
+    std::cout<<"check2"<<std::endl ; 
 
     //getting matrix dimensions
 
@@ -253,85 +291,86 @@ void find_words(
     int col_len = num_rows ;
 
 
+    std::cout<<"check3"<<std::endl ; 
+
     //initialize outputs
     not_found.clear() ;
     output_matrix = matrix_generator(row_len , col_len);
 
+    std::cout<<"check4"<<std::endl ;
+
 
     //for each word assign a flag that turns true if the word is found
     // the flag and word should have corresponding index
+    //initiate them all to be flase
     std::vector<bool> word_found_flag ;
+    for ( int i = 0 ; i<words.size() ; i++){
+        word_found_flag.push_back(false) ;
+    }
 
 
     //itterate for each word in wordlist
     for( int word_i = 0 ; word_i <words.size() ; word_i++ ){
 
+        std::cout<<"check : "<<words[word_i]<<std::endl ;
+
         //get the word we are looking for
         std::string word = words[word_i] ;
 
-        //only look for the word if its not already found
-        //otherwise it will just skip through the loop
+        //the following bit of code checks every row and writes it to output if it found the word
+        //each each row for our matrix
+        for (int row_i = 0 ; row_i < num_rows ; row_i ++ ){
+
+            //getting a row
+            std::vector<char> row_vector = read_row(row_i , char_matrix) ;
+
+            //finding word in our row
+            int word_start_index = find_word(word , row_vector) ;
+
+
+            // if found the word
+            if (word_start_index != -1)
+            {
+                //indicate that we found the word
+                word_found_flag[word_i] = true ;
+
+                replace_row(word , word_start_index , row_i , output_matrix) ;
+
+            }
+
+            //otherwise nothing
+
+            }
+
+        //the following bit of code checks every col and writes it to output if it found the word
+
+
+        //each each col for our matrix
+        for (int col_i = 0 ; col_i < num_cols ; col_i ++ ){
+
+            //getting a col
+            std::vector<char> col_vector = read_col(col_i , char_matrix) ;
+
+            //finding word in our row
+            int word_start_index = find_word(word , col_vector) ;
+
+
+            // if found the word
+            if (word_start_index != -1)
+            {
+                //indicate that we found the word
+                word_found_flag[word_i] = true ;
+                replace_col(word , word_start_index , col_i , output_matrix) ;
+
+            }
+
+            //otherwise nothing
+
+        }
+
+        // if after checking every row and col the word is still not found
+        // we output it as not found
         if (!word_found_flag[word_i]) {
-
-            
-
-            //the following bit of code checks every row and writes it to output if it found the word
-
-            //each each row for our matrix
-            for (int row_i = 0 ; row_i < num_rows ; row_i ++ ){
-
-                //getting a row
-                std::vector<char> row_vector = read_row(row_i , char_matrix) ;
-
-                //finding word in our row
-                int word_start_index = find_word(word , row_vector) ;
-
-
-                // if found the word
-                if (word_start_index != -1)
-                {
-                    //indicate that we found the word
-                    word_found_flag[word_i] = true ;
-
-                    int output_row = get_row_to_write(Row_i , output_matrix)
-                    Replace(word , start_position , output_row) ;
-
-                }
-
-                //otherwise nothing
-
-             }
-
-            //the following bit of code checks every col and writes it to output if it found the word
-
-
-            //each each col for our matrix
-            for (int Row_i = 0 ; Row_i < num_rows ; Row_i ++ ){
-
-                //getting a col
-                std::vector<char> col_vector = read_col(Row_i , char_matrix) ;
-
-                //finding word in our row
-                int word_start_index = find_word(word , col_vector) ;
-
-
-                // if found the word
-                if (word_start_index != -1)
-                {
-                    //indicate that we found the word
-                    word_found_flag[word_i] = true ;
-
-                    int output_col = get_col_to_write(Row_i , output_matrix)
-                    Replace(word , start_position , output_col) ;
-
-                }
-
-                //otherwise nothing
-
-                }
-
-            // if after checking every row and col the word is still not found
-            // we output it as not found
             not_found.push_back(word);
         }
 
@@ -339,7 +378,56 @@ void find_words(
 
     }
 
-    solution = matrix_to_StringVector(output_matrix)
+    solution = matrix_to_StringVector(output_matrix) ;
 
+
+}
+
+int main(){
+
+    std::vector<std::string> grid = {
+        "xappleg",
+        "dzeazkg",
+        "zwazzbx",
+        "dxnqzoy",
+        "qyueytp",
+        "pythtyg"
+    };
+
+    std::vector<std::string> words = {"peanut", "bot", "mango", "apple", "cinnamon"};
+    std::vector<std::string> solution;
+    std::vector<std::string> not_found;
+
+    find_words(grid, words, solution, not_found); 
+
+    std::vector<std::string> expected_solution = {
+        "#apple#",
+        "##e####",
+        "##a##b#",
+        "##n##o#",
+        "##u##t#",
+        "##t####"
+    };
+
+    std::vector<std::string> expected_not_found = {"mango", "cinnamon"};
+
+    if( (solution == expected_solution) && (not_found == expected_not_found) ){
+        std::cout << "test passed" << std::endl;
+    }
+    else{
+        std::cout << "test failed" << std::endl;
+    }
+
+    std::cout << "solution:" << std::endl;
+    for(int i = 0; i < solution.size(); i++){
+        std::cout << solution[i] << std::endl;
+    }
+
+    std::cout << "not found:" << std::endl;
+    for(int i = 0; i < not_found.size(); i++){
+        std::cout << not_found[i] << std::endl;
+    }
+
+    
 
 }
