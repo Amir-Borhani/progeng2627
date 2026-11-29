@@ -31,6 +31,13 @@ so the char at 2nd row and third coulumn will be represented by M[1][2]
 
 
 //this function transforms a string to a vector of chars
+// its takes in input : 
+//a string of characters representing our word
+// for instance "apple"
+// it returns :
+//a vector of characters representing our word
+//for instance {'a', 'p', 'p', 'l', 'e'}
+
 std::vector<char> string_to_CharVector(std::string input){
 
     std::vector<char> output ;
@@ -44,6 +51,20 @@ std::vector<char> string_to_CharVector(std::string input){
 }
 
 // this function transforms stringvectors into a matrix of characters
+// it takes as input :
+// a vector of strings representing a character grid
+/* for instance {"abc",
+                 "def",
+                 "ghi"}
+
+*/
+// it returns :
+// a matrix of characters representing the same grid
+/* for instance {{'a', 'b', 'c'},
+                 {'d', 'e', 'f'},
+                 {'g', 'h', 'i'}}
+
+*/
 std::vector<std::vector<char>> StringVector_to_matrix(std::vector<std::string> input){
     
     //initialize our matrix
@@ -61,6 +82,7 @@ std::vector<std::vector<char>> StringVector_to_matrix(std::vector<std::string> i
 }
 
 // this function transforms vectors of characters into strings
+//the reverse of string_to_CharVector() function
 std::string CharVector_to_string(std::vector<char> input){
     
     std::string output ;
@@ -72,6 +94,7 @@ std::string CharVector_to_string(std::vector<char> input){
 }
 
 // this function transforms matrix of characters into StringVectors
+//basically the reverse of StringVector_to_matrix() function
 std::vector<std::string> matrix_to_StringVector (std::vector<std::vector<char>> input){
     
     std::vector<std::string> output ;
@@ -87,7 +110,7 @@ std::vector<std::string> matrix_to_StringVector (std::vector<std::vector<char>> 
     return output ;
 }
 
-//this function returns a row of matrix given its index as read only
+//this function returns a row (as copy) of matrix given its index (row_i)
 std::vector<char> read_row(int row_i , std::vector<std::vector<char>> matrix){
     
 
@@ -106,7 +129,8 @@ std::vector<char> read_row(int row_i , std::vector<std::vector<char>> matrix){
     return rowVector;
 }
 
-//this function returns a col of matrix given its index as read only
+//this function returns a col of matrix given its index (col_i)
+//similar to read_row()
 std::vector<char> read_col(int col_i , std::vector<std::vector<char>> matrix){
     
 
@@ -128,6 +152,7 @@ std::vector<char> read_col(int col_i , std::vector<std::vector<char>> matrix){
 }
 
 //this function initializes a matrix full of '#' in specified dimensions
+//with rowlen and col_len being the lenght of rows and cols
 std::vector<std::vector<char>> matrix_generator(int rowlen , int collen){
     
 
@@ -152,10 +177,10 @@ std::vector<std::vector<char>> matrix_generator(int rowlen , int collen){
 
 }
 
-//this function finds a sequence (in form of a string) in a given vector
+//this function finds a word (in form of a string) in a given vector of characters
 int find_word( std::string word , std::vector<char> vector){
     
-    //converts word into its individual characters 
+    //converts word into its individual characters for comparison purposes
     std::vector<char> word_vector = string_to_CharVector(word) ;
     
     int word_len = word_vector.size() ;
@@ -211,7 +236,9 @@ int find_word( std::string word , std::vector<char> vector){
 
 }
 
-//this function replaces a sequence (in form of a vector) in a given row at the sequence starting position
+//this function replaces a word in the output matrix
+// at a given row (by index row_i)
+// at a specified starting position in that row
 void replace_row(
     std::string word ,
     int word_start_index ,
@@ -233,7 +260,10 @@ void replace_row(
 
 }
 
-//this function replaces a sequence (in form of a vector) in a given col at the sequence starting position
+//this function replaces a word in the output matrix
+// at a given col (by index col_i)
+// at a specified starting position in that col
+//similar to replace_row()
 void replace_col(
     std::string word ,
     int word_start_index ,
@@ -268,13 +298,9 @@ void find_words(
 
     //convert format
     std::vector<std::vector<char>> char_matrix = StringVector_to_matrix(grid) ;
-
-    std::cout<<"check1"<<std::endl ;
     
     //initialize the output
-    std::vector<std::vector<char>> output_matrix ;
-
-    std::cout<<"check2"<<std::endl ; 
+    std::vector<std::vector<char>> output_matrix ; 
 
     //getting matrix dimensions
 
@@ -291,13 +317,9 @@ void find_words(
     int col_len = num_rows ;
 
 
-    std::cout<<"check3"<<std::endl ; 
-
     //initialize outputs
     not_found.clear() ;
     output_matrix = matrix_generator(row_len , col_len);
-
-    std::cout<<"check4"<<std::endl ;
 
 
     //for each word assign a flag that turns true if the word is found
@@ -308,11 +330,8 @@ void find_words(
         word_found_flag.push_back(false) ;
     }
 
-
     //itterate for each word in wordlist
     for( int word_i = 0 ; word_i <words.size() ; word_i++ ){
-
-        std::cout<<"check : "<<words[word_i]<<std::endl ;
 
         //get the word we are looking for
         std::string word = words[word_i] ;
