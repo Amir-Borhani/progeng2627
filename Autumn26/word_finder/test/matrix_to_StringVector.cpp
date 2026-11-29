@@ -33,7 +33,11 @@ std::vector<std::string> matrix_to_StringVector (std::vector<std::vector<char>> 
 int main() {
     std::vector<std::vector<char>> v1 {
         {'x', 'a', 'p', 'p', 'l', 'e', 'g'},
-        {'d', 'z', 'e', 'a', 'z', 'k', 'g'}
+        {'d', 'z', 'e', 'a', 'z', 'k', 'g'},
+        {'z', 'w', 'a', 'z', 'z', 'b', 'x'},
+        {'d', 'x', 'n', 'q', 'z', 'o', 'y'},
+        {'q', 'y', 'u', 'e', 'y', 't', 'p'},
+        {'p', 'y', 't', 'h', 't', 'y', 'g'},
     } ;
 
     std::vector<std::string> out = matrix_to_StringVector(v1);

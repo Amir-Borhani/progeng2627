@@ -89,18 +89,45 @@ std::vector<std::string> matrix_to_StringVector (std::vector<std::vector<char>> 
 }
 
 
-// this function returns the lenght of the rows
-//TBD
+//this function returns a row of matrix given its index as read only
+std::vector<char> read_row(int row_i , std::vector<std::vector<char>> matrix){
+    
 
-//this function returns the lenght of col 
-// TBD
+    std::vector<char> rowVector ;
 
+    //row lenght of our matrix is constant 
+    // so we can just select the first row and get the size
+    int rowlen = matrix[0].size() ;
 
-//this function returns a row given its index as read only
-//TBD
+    //elements in a matrix are in a row if they are of form M[row_i][j]
+    //where j is between 0 and our matrix row lenght - 1
+    for (int j = 0 ; j < rowlen ; j++){
+        rowVector.push_back(matrix[row_i][j]) ;
+    }
 
-//this function returns a col given its index as read only
-//TBD
+    return rowVector;
+}
+
+//this function returns a col of matrix given its index as read only
+std::vector<char> read_col(int col_i , std::vector<std::vector<char>> matrix){
+    
+
+    std::vector<char> colVector ;
+
+    //col lenght is just the number of rows
+    //our matrix stores each row as a vector
+    //so the number of those vectors (matrix.size()) will be our number of rows 
+    // and therefore our col lenght
+    int collen = matrix.size() ;
+
+    //elements in a matrix are in a col if they are of form M[j][col_i]
+    //where j is between 0 and our matrix col lenght - 1
+    for (int j = 0 ; j < collen ; j++){
+        colVector.push_back(matrix[j][col_i]) ;
+    }
+
+    return colVector;
+}
 
 
 //this function returns a row to write in it given its index 
@@ -162,10 +189,10 @@ void find_words(
             //the following bit of code checks every row and writes it to output if it found the word
 
             //each each row for our matrix
-            for (int Row_i = 0 ; Row_i < num_rows ; Row_i ++ ){
+            for (int row_i = 0 ; row_i < num_rows ; row_i ++ ){
 
                 //getting a row
-                std::vector<char> row_vector = read_row(Row_i , char_matrix) ;
+                std::vector<char> row_vector = read_row(row_i , char_matrix) ;
 
                 //finding word in our row
                 int word_start_index = find_word(word , row_vector) ;
