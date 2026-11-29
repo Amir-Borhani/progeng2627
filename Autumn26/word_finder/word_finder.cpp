@@ -47,18 +47,19 @@ std::vector<char> string_to_CharVector(std::string input){
 std::vector<std::vector<char>> grid_to_matrix(std::vector<std::string> input){
     
     //initialize our matrix
-    std::vector<std::vector<char>> char_matrix ;
+    std::vector<std::vector<char>> output ;
 
-    
     for ( int i = 0 ; i < input.size() ; i++){
-        
-        //transforms string into a char vector
-        
 
-
+        //transforms each string into a char vector and stores it
+        output.push_back(string_to_CharVector(input[i])) ;
 
     }
+
+    return output;
+
 }
+
 
 // this function transforms vectors of characters into strings
 //TBD
