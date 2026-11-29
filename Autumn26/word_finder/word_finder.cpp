@@ -43,8 +43,8 @@ std::vector<char> string_to_CharVector(std::string input){
     return output ;
 }
 
-// this function transforms strings into vectors of characters
-std::vector<std::vector<char>> grid_to_matrix(std::vector<std::string> input){
+// this function transforms stringvectors into a matrix of characters
+std::vector<std::vector<char>> StringVector_to_matrix(std::vector<std::string> input){
     
     //initialize our matrix
     std::vector<std::vector<char>> output ;
@@ -62,10 +62,15 @@ std::vector<std::vector<char>> grid_to_matrix(std::vector<std::string> input){
 
 
 // this function transforms vectors of characters into strings
-//TBD
+std::string CharVector_to_string(std::vector<char> input){
+    
+    std::string output ;
+    for (int i = 0 ; i < input.size() ; i++){
+        output.push_back(input[i]);
+    }
 
-// this function transforms stringvector into matrix of characters
-//TBD
+    return output;
+}
 
 // this function transforms matrix of characters into StringVectors
 //TBD
@@ -110,7 +115,7 @@ void find_words(
 {
 
     //convert format
-    std::vector<std::vector<char>> char_matrix = grid_to_matrix(grid) ;
+    std::vector<std::vector<char>> char_matrix = StringVector_to_matrix(grid) ;
     std::vector<std::vector<char>> output_matrix ;
 
     //getting matrix dimensions
@@ -205,7 +210,7 @@ void find_words(
 
     }
 
-    solution = matrix_to_StringVector (output_matrix)
+    solution = matrix_to_StringVector(output_matrix)
 
 
 }
