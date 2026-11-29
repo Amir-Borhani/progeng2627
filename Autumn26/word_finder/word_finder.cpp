@@ -161,8 +161,64 @@ std::vector<std::vector<char>> matrix_generator(int rowlen , int collen){
 
 }
 
-//this function finds a sequence (in form of a vector) in a given vector
-//TBD
+//this function finds a sequence (in form of a string) in a given vector
+int find_word( std::string word , std::vector<char> vector){
+    
+    //converts word into its individual characters 
+    std::vector<char> word_vector = string_to_CharVector(word) ;
+    
+    int word_len = word_vector.size() ;
+    int vector_len = vector.size() ;
+
+
+    // we will implement a sliding window algorithm
+    
+    // we want a comparison window
+    //of the same lenght as our word 
+    //and we slide our window by shifting its start and end position
+    //the first position is 0
+    //the last position is (vector lenght - word lenght) and it is inclusive
+    for (int comparison_position = 0 ; comparison_position <= (vector_len - word_len) ; comparison_position++ ){
+
+        // we define a window the size of our word
+        std::vector<char> window ;
+
+        // and we fill it, char by char, with the content of our desired section of our vector
+        for (int i = 0 ; i < word_len ; i++){
+            window.push_back(vector[i+comparison_position]) ;
+
+        }
+
+        // we classify the word as found if every character of our word
+        //matches every character of our specified slice
+
+        bool word_found = true ;
+
+        // we iterate through the window and our word
+        for (int i = 0 ; i < word_len ; i++ ){
+
+            //if any character mismatches
+            //this flag becomes flase and stays that way until the end of comparison
+            if (window[i] != word[i]){
+                word_found = false ;
+            }
+        }
+
+        //checks after comparison if we found the word
+        //returns the starting position if we found the word and ends the function
+        //does nothing and progresses to the next window if not found
+        if (word_found){
+            return comparison_position ;
+        }
+
+    }
+
+    //if we reach here it means we went through every possible substring and still didnt find the word
+    //so we return -1 
+    //indicating that we didnt find the word
+    return -1 ;
+
+}
 
 //this function replaces a sequence (in form of a vector) in a given vector given the sequence starting position
 //TBD
@@ -178,13 +234,24 @@ void find_words(
 
     //convert format
     std::vector<std::vector<char>> char_matrix = StringVector_to_matrix(grid) ;
+    
+    //initialize the output
     std::vector<std::vector<char>> output_matrix ;
 
     //getting matrix dimensions
-    int num_rows = get_num_rows(char_matrix) ;
-    int num_cols = get_num_cols(char_matrix) ;
-    int row_len = num_cols ;
+
+    //the matrix stores each row as a vector
+    //so the number of vectors is the number of rows
+    int num_rows = char_matrix.size() ;
+
+    // as matrix has a constant lenght
+    // we can just check the lenght of the first row :
+    int row_len = char_matrix[0].size() ;
+    
+    //without the need for further calculation
+    int num_cols = row_len ;
     int col_len = num_rows ;
+
 
     //initialize outputs
     not_found.clear() ;
