@@ -137,7 +137,29 @@ std::vector<char> read_col(int col_i , std::vector<std::vector<char>> matrix){
 //TBD
 
 //this function initializes a matrix full of '#' in specified dimensions
-//TBD
+std::vector<std::vector<char>> matrix_generator(int rowlen , int collen){
+    
+
+    std::vector<std::vector<char>> output ;
+    std::vector<char> one_row ;
+
+    //notice that the number of rows is collen
+    //and number of col is rowlen
+
+     // we generate a # vector with the lenght of the row
+    for (int i = 0 ; i<rowlen ; i++){
+        one_row.push_back('#') ;
+    }
+
+    // we multiply that one row we generated 
+    //by the number of rows that we need
+    for (int j = 0 ; j<collen ; j++){
+        output.push_back(one_row) ;
+    }
+
+    return output;
+
+}
 
 //this function finds a sequence (in form of a vector) in a given vector
 //TBD
@@ -166,7 +188,7 @@ void find_words(
 
     //initialize outputs
     not_found.clear() ;
-    output_initialize(output_matrix , row_len , col_len);
+    output_matrix = matrix_generator(row_len , col_len);
 
 
     //for each word assign a flag that turns true if the word is found
