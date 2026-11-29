@@ -73,7 +73,20 @@ std::string CharVector_to_string(std::vector<char> input){
 }
 
 // this function transforms matrix of characters into StringVectors
-//TBD
+std::vector<std::string> matrix_to_StringVector (std::vector<std::vector<char>> input){
+    
+    std::vector<std::string> output ;
+
+    //for each row in our matrix
+    for (int i = 0 ; i < input.size() ; i++){
+
+        // we transform the row into a string
+        // and add it to our output vector
+        output.push_back(CharVector_to_string(input[i]));
+    }
+
+    return output ;
+}
 
 
 // this function returns the lenght of the rows
